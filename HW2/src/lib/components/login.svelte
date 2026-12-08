@@ -46,7 +46,7 @@
 				<Field>
 					<Button type="submit" class="w-full">Login</Button>
 					<FieldDescription class="text-center">
-						Sign Up <a href="/signup">Sign up</a>
+						<a href="/signup">Sign up</a>
 					</FieldDescription>
 				</Field>
 			</FieldGroup>
