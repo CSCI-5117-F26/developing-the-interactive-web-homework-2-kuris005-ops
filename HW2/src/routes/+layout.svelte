@@ -1,13 +1,19 @@
 <script lang="ts">
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
-	import type { LayoutProps } from './$types';
-
-	let { children }: LayoutProps = $props();
+	import { authClient } from '#lib/auth.client.ts';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	let { children } = $props();
+	const session = authClient.useSession();
 </script>
 
-<svelte:head>
-	<link rel="icon" href={favicon} />
-</svelte:head>
-
+<nav>
+	<a href="/">home</a> | 
+	{#if !$session.data}
+		<a href="/">/login</a>
+	{:else}
+		<a onclick={async ()=>{await authClient.signOut(); goto(resolve("/"))}}>/logout</a>
+	{/if}
+</nav>
 {@render children()}
