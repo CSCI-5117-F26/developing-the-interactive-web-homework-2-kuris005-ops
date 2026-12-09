@@ -1,0 +1,25 @@
+import { redirect, fail } from '@sveltejs/kit';
+import { db } from '#lib/mongo';
+import type { PageServerLoad, Actions } from './$types';
+const todo_items = db.collection('todo_items');
+
+export const load: PageServerLoad = async ({ locals }) => {
+	if (!locals.user) redirect(303, '/');
+	return {};
+};
+
+export const actions: Actions = {
+	create: async ({ request, locals }) => {
+		if (!locals.user) redirect(303, '/');
+		const data = await request.formData();
+		const item = String(data.get('item') ?? '').trim();
+		if (!item) return fail(400, { error: 'Enter non-empty Value' });
+
+        await todo_items.insertOne({
+			userId: locals.user.id,
+			item,
+			done: false,
+			timeStamp: new Date()
+        });
+	}
+};
