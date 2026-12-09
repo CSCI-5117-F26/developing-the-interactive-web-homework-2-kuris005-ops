@@ -17,16 +17,19 @@
 				<Button type="submit">Add</Button>
 			</form>
 			{#if form?.error}<p class="text-sm text-destructive">{form.error}</p>{/if}
+            <form method="POST" action="?/done">
 
-            <ul>
-                {#each data.todo_items as item (item.id)}
-                    <li class="truncate">
-                        <a href="/todo/{item.id}">{item.item}</a>
-                    </li>
-                {:else}
-                    <li>Nothing to do!</li>
-                {/each}
-            </ul>
+                <ul>
+                    {#each data.todo_items as item (item.id)}
+                        <li class="truncate">
+                            <a href="/todo/{item.id}">{item.item}</a>
+                            <Button name="id" type="submit" value={item.id} size="sm" >Done</Button>
+                        </li>
+                    {:else}
+                        <li>Nothing to do!</li>
+                    {/each}
+                </ul>
+            </form>
 		</Card.Content>
 	</Card.Root>
 </main>
