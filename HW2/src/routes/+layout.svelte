@@ -10,7 +10,10 @@
 </script>
 
 <nav class="flex items-center justify-between border-b px-6 py-3">
-	<Button href="/" variant="ghost" class="font-bold">Home</Button>
+	<div>
+		<Button href="/" variant="ghost" class="font-bold">Home</Button>
+		<Button href="/done" variant="ghost">Done</Button>
+	</div>
 	{#if !$session.data}
 		<Button href="/" variant="outline" size="sm">Log in</Button>
 	{:else}
