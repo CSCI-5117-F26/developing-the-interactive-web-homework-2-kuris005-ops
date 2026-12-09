@@ -3,7 +3,7 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 
-	let { form } = $props();
+    let { data, form } = $props();
 </script>
 
 <main class="mx-auto max-w-xl p-6">
@@ -17,6 +17,16 @@
 				<Button type="submit">Add</Button>
 			</form>
 			{#if form?.error}<p class="text-sm text-destructive">{form.error}</p>{/if}
+
+            <ul>
+                {#each data.todo_items as item (item.id)}
+                    <li class="truncate">
+                        <a href="/todo/{item.id}">{item.item}</a>
+                    </li>
+                {:else}
+                    <li>Nothing to do!</li>
+                {/each}
+            </ul>
 		</Card.Content>
 	</Card.Root>
 </main>
